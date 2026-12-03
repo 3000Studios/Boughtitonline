@@ -1,0 +1,107 @@
+{% comment %}
+  V3 Wallpaper — BoughtItOnline (Boss order 2026-12-03)
+  Custom, subject-relevant procedural background per template. No shared house look:
+  each scene has its own palette, geometry/motion and display font (headings only).
+  Asset source: procedural, self-authored (assets/v3-wallpaper.js). No stock media.
+  Commerce clarity first: light gradient fallback + light scrim keep the theme's
+  dark text/prices on a light field; canvas art is low-alpha and never overlays content.
+  Revert: remove the single {%- render 'v3-wallpaper' -%} line from layout/theme.liquid
+  and delete this snippet + assets/v3-wallpaper.js.
+{% endcomment %}
+{%- liquid
+  assign v3_scene = 'page'
+  assign v3_bg1 = '#f2f0e9'
+  assign v3_bg2 = '#e9ebe2'
+  assign v3_font_family = 'Source Serif 4'
+  assign v3_font_query = 'Source+Serif+4:opsz,wght@8..60,600'
+  assign v3_font_stack = "'Source Serif 4', Georgia, serif"
+  case template.name
+    when 'index'
+      assign v3_scene = 'index'
+      assign v3_bg1 = '#e6f7f3'
+      assign v3_bg2 = '#fdf3d8'
+      assign v3_font_family = 'Sora'
+      assign v3_font_query = 'Sora:wght@600;700'
+      assign v3_font_stack = "'Sora', 'Segoe UI', sans-serif"
+    when 'collection', 'list-collections'
+      assign v3_scene = 'collection'
+      assign v3_bg1 = '#fbeef5'
+      assign v3_bg2 = '#fff7e0'
+      assign v3_font_family = 'Fraunces'
+      assign v3_font_query = 'Fraunces:opsz,wght@9..144,600'
+      assign v3_font_stack = "'Fraunces', Georgia, serif"
+    when 'product'
+      assign v3_scene = 'product'
+      assign v3_bg1 = '#f7efe3'
+      assign v3_bg2 = '#efe6da'
+      assign v3_font_family = 'Libre Baskerville'
+      assign v3_font_query = 'Libre+Baskerville:wght@700'
+      assign v3_font_stack = "'Libre Baskerville', Georgia, serif"
+    when 'cart'
+      assign v3_scene = 'cart'
+      assign v3_bg1 = '#e9f6ef'
+      assign v3_bg2 = '#eef3f8'
+      assign v3_font_family = 'Space Grotesk'
+      assign v3_font_query = 'Space+Grotesk:wght@500;700'
+      assign v3_font_stack = "'Space Grotesk', 'Segoe UI', sans-serif"
+    when 'search'
+      assign v3_scene = 'search'
+      assign v3_bg1 = '#eaf2fd'
+      assign v3_bg2 = '#f0edfb'
+      assign v3_font_family = 'Archivo'
+      assign v3_font_query = 'Archivo:wght@600;700'
+      assign v3_font_stack = "'Archivo', 'Segoe UI', sans-serif"
+  endcase
+-%}
+<!-- v3-wallpaper: scene={{ v3_scene }} -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family={{ v3_font_query }}&display=swap"
+  rel="stylesheet"
+>
+<style>
+  body.v3-on {
+    --v3-display-font: {{ v3_font_stack }};
+    background: linear-gradient(160deg, {{ v3_bg1 }} 0%, {{ v3_bg2 }} 100%);
+    background-attachment: fixed;
+  }
+  #v3-wallpaper-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .v3-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgb(var(--color-background-rgb) / 0.55);
+  }
+  body.v3-on .page-wrapper {
+    position: relative;
+    z-index: 1;
+  }
+  /* Let the scene tint show faintly through section fields while the theme's
+     own background colour stays dominant (text/prices keep their contrast). */
+  body.v3-on .shopify-section:not(.header-section) .section-background {
+    background-color: rgb(var(--color-background-rgb) / 0.88);
+  }
+  /* Per-template display font: main page heading only. Product titles in cards,
+     prices and body copy keep the theme font untouched. */
+  body.v3-on #MainContent h1 {
+    font-family: var(--v3-display-font);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.v3-on {
+      background-attachment: scroll;
+    }
+  }
+</style>
+<canvas id="v3-wallpaper-canvas" data-v3-scene="{{ v3_scene }}" aria-hidden="true"></canvas>
+<div class="v3-scrim" aria-hidden="true"></div>
+<script>
+  document.body.classList.add('v3-on', 'v3-scene-{{ v3_scene }}');
+</script>
+<script src="{{ 'v3-wallpaper.js' | asset_url }}" defer></script>
