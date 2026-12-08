@@ -215,3 +215,8 @@
   .bio-off .bio-hero__media video, .bio-off .bio-card__media video { display: none; }
   @media (prefers-reduced-motion: reduce) { .bio-cursor-light { display: none; } }
 }
+
+/* Unlayered: theme heading styles are unlayered, so these must be too or they lose. */
+.bio-hero .bio-hero__title { font-family: var(--bio-font); font-weight: 400; }
+.bio-cats .bio-cats__title, .bio-anthem .bio-anthem__title { font-family: 'BIO Home', sans-serif; font-weight: 400; }
+.bio-card .bio-card__name { font-family: var(--bio-font); }
