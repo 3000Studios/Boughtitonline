@@ -1,0 +1,222 @@
+/* Bought It Online — V3 Living Store layer (UWS-4.0). Original work, 3000 Studios. */
+@layer bio {
+  @font-face { font-family: 'BIO Home'; src: url('bio-font-home.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Apparel'; src: url('bio-font-apparel.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Mugs'; src: url('bio-font-mugs.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'BIO Nurses'; src: url('bio-font-nurses.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'BIO Teachers'; src: url('bio-font-teachers.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Dad'; src: url('bio-font-dad.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Grand'; src: url('bio-font-grand.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Outdoors'; src: url('bio-font-outdoors.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'BIO Sarcastic'; src: url('bio-font-sarcastic.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Faith'; src: url('bio-font-faith.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'BIO Birthday'; src: url('bio-font-birthday.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Moms'; src: url('bio-font-moms.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'BIO Best'; src: url('bio-font-best.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO New'; src: url('bio-font-new.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'BIO Under25'; src: url('bio-font-under25.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Merch'; src: url('bio-font-merch.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'BIO Music'; src: url('bio-font-music.woff2') format('woff2'); font-display: swap; }
+
+  :root {
+    --bio-a: #ffd24a; --bio-b: #29e7ff; --bio-c: #141a3a;
+    --bio-font: 'BIO Home', var(--font-heading--family, Impact), sans-serif;
+    --bio-ink: #f6f8ff;
+    --bio-ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  [data-bio-style='home'] { --bio-a: #ffd24a; --bio-b: #29e7ff; --bio-c: #141a3a; --bio-font: 'BIO Home', sans-serif; }
+  [data-bio-style='apparel'] { --bio-a: #ff3cac; --bio-b: #4aa8ff; --bio-c: #3a0e4a; --bio-font: 'BIO Apparel', sans-serif; }
+  [data-bio-style='mugs-drinkware'] { --bio-a: #ffb36b; --bio-b: #ffe6c7; --bio-c: #4a2410; --bio-font: 'BIO Mugs', Georgia, serif; }
+  [data-bio-style='nurses'] { --bio-a: #78ffe6; --bio-b: #ffffff; --bio-c: #06424a; --bio-font: 'BIO Nurses', sans-serif; }
+  [data-bio-style='teachers'] { --bio-a: #ffd54a; --bio-b: #f2f5eb; --bio-c: #17402a; --bio-font: 'BIO Teachers', cursive; }
+  [data-bio-style='funny-dad'] { --bio-a: #ffe628; --bio-b: #ff4b4b; --bio-c: #7f1d1d; --bio-font: 'BIO Dad', Impact, sans-serif; }
+  [data-bio-style='grandparents'] { --bio-a: #ffaabe; --bio-b: #ffd696; --bio-c: #5a2236; --bio-font: 'BIO Grand', cursive; }
+  [data-bio-style='outdoors'] { --bio-a: #ffb45a; --bio-b: #7fd1ff; --bio-c: #3b2b5a; --bio-font: 'BIO Outdoors', sans-serif; }
+  [data-bio-style='funny-sarcastic'] { --bio-a: #39ff14; --bio-b: #ff2fb0; --bio-c: #0b1f0b; --bio-font: 'BIO Sarcastic', monospace; }
+  [data-bio-style='faith'] { --bio-a: #ffe9b0; --bio-b: #9cc6ff; --bio-c: #3b5b8c; --bio-font: 'BIO Faith', Georgia, serif; }
+  [data-bio-style='birthday-retirement'] { --bio-a: #ff5078; --bio-b: #46dcff; --bio-c: #3a1060; --bio-font: 'BIO Birthday', cursive; }
+  [data-bio-style='moms-dog-lovers-more'] { --bio-a: #ff96c8; --bio-b: #7fe6e6; --bio-c: #6a2a5a; --bio-font: 'BIO Moms', sans-serif; }
+  [data-bio-style='best-sellers'] { --bio-a: #ffcd32; --bio-b: #fff0b4; --bio-c: #3a2a05; --bio-font: 'BIO Best', Georgia, serif; }
+  [data-bio-style='new-arrivals'] { --bio-a: #8cf5ff; --bio-b: #c4a8ff; --bio-c: #05324a; --bio-font: 'BIO New', sans-serif; }
+  [data-bio-style='under-25'] { --bio-a: #3ce68c; --bio-b: #ffcd3c; --bio-c: #0b3a22; --bio-font: 'BIO Under25', Impact, sans-serif; }
+  [data-bio-style='merch'] { --bio-a: #ff3cdc; --bio-b: #00f0ff; --bio-c: #2a0a4a; --bio-font: 'BIO Merch', sans-serif; }
+  [data-bio-style='instrumentals'] { --bio-a: #a06bff; --bio-b: #ff4fb0; --bio-c: #1a0a3a; --bio-font: 'BIO Music', sans-serif; }
+
+  /* ---------- living wallpaper + cursor light ---------- */
+  .bio-wallpaper { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; width: 100%; height: 100%;
+    background: radial-gradient(1200px 700px at 15% -10%, color-mix(in srgb, var(--bio-c) 70%, transparent), transparent 60%),
+      radial-gradient(900px 600px at 110% 30%, color-mix(in srgb, var(--bio-a) 12%, transparent), transparent 60%), #05070a; }
+  .bio-cursor-light { position: fixed; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+    pointer-events: none; z-index: 2; opacity: 0; mix-blend-mode: screen; transition: opacity .4s var(--bio-ease);
+    background: radial-gradient(circle, color-mix(in srgb, var(--bio-a) 18%, transparent), transparent 65%);
+    transform: translate3d(var(--bio-mx, -999px), var(--bio-my, -999px), 0); }
+  @media (hover: hover) and (pointer: fine) { .bio-on .bio-cursor-light { opacity: .7; } }
+
+  /* ---------- header: glass + compress on scroll ---------- */
+  .bio-on #header-group { transition: transform .35s var(--bio-ease); }
+  .bio-on.bio-scrolled #header-component { backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 -1px 0 color-mix(in srgb, var(--bio-a) 35%, transparent); }
+  .bio-on .header__menu .menu-list__link, .bio-on .header-menu a { background-image: linear-gradient(100deg, currentColor 40%, var(--bio-a) 50%, currentColor 60%);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: bio-sheen 7s linear infinite; }
+
+  /* ---------- hero ---------- */
+  .bio-hero { position: relative; isolation: isolate; overflow: clip; min-height: var(--bio-hero-h, 88svh); display: grid; align-items: end;
+    color: var(--bio-ink); background: var(--bio-c); }
+  .bio-hero--compact { --bio-hero-h: 62svh; }
+  .bio-hero__media { position: absolute; inset: -6% 0; z-index: -2; }
+  .bio-hero__media img, .bio-hero__media video { width: 100%; height: 100%; object-fit: cover; display: block;
+    transform: translate3d(0, var(--bio-parallax, 0px), 0) scale(1.06); will-change: transform; }
+  .bio-hero__media video { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--bio-ease); }
+  .bio-hero__media video.is-playing { opacity: 1; }
+  .bio-hero::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(5, 7, 10, .05) 0%, rgba(5, 7, 10, .35) 45%, rgba(5, 7, 10, .92) 100%),
+      radial-gradient(80% 60% at 20% 90%, color-mix(in srgb, var(--bio-c) 85%, transparent), transparent 70%); }
+  .bio-hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; z-index: 1;
+    background: linear-gradient(90deg, transparent, var(--bio-a), var(--bio-b), transparent); background-size: 200% 100%; animation: bio-sheen 6s linear infinite; }
+  .bio-hero__inner { width: min(1320px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; padding-block: clamp(96px, 14vh, 160px) clamp(40px, 8vh, 96px);
+    display: grid; gap: clamp(14px, 2.4vw, 26px); }
+  .bio-hero__kicker { font: 700 clamp(.75rem, 1.4vw, .9rem)/1 var(--font-body--family, system-ui); letter-spacing: .28em; text-transform: uppercase;
+    color: var(--bio-a); display: inline-flex; align-items: center; gap: .7em; }
+  .bio-hero__kicker::before { content: ''; width: 2.6em; height: 2px; background: linear-gradient(90deg, var(--bio-a), var(--bio-b)); }
+  .bio-hero__title { margin: 0; font-family: var(--bio-font); font-weight: 400; line-height: .95; letter-spacing: .01em; overflow-wrap: anywhere;
+    font-size: clamp(2.6rem, 8.2vw, 7.2rem); color: #fff; text-wrap: balance; position: relative;
+    text-shadow: 0 1px 0 color-mix(in srgb, var(--bio-a) 70%, #000), 0 2px 0 color-mix(in srgb, var(--bio-a) 55%, #000), 0 3px 0 color-mix(in srgb, var(--bio-a) 40%, #000),
+      0 4px 0 color-mix(in srgb, var(--bio-a) 28%, #000), 0 10px 22px rgba(0, 0, 0, .6), 0 0 40px color-mix(in srgb, var(--bio-b) 35%, transparent); }
+  .bio-hero__title .bio-ch { display: inline-block; white-space: pre; }
+  .bio-js.bio-on .bio-hero__title .bio-ch { opacity: 0; transform: translate3d(0, .6em, 0) rotateX(-70deg); transform-origin: 50% 100%;
+    animation: bio-rise .9s var(--bio-ease) forwards; animation-delay: calc(var(--i) * 38ms + 120ms); }
+  .bio-hero__title .bio-shine { position: absolute; inset: 0; pointer-events: none; color: transparent; text-shadow: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 48%, transparent 60%); background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; animation: bio-sheen 5.5s var(--bio-ease) infinite 1.4s; mix-blend-mode: overlay; }
+  .bio-hero__text { max-width: 60ch; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.55; color: rgba(246, 248, 255, .9);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+  .bio-hero__text p { margin: 0; }
+  .bio-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+  /* ---------- buttons ---------- */
+  .bio-btn { --_bg: linear-gradient(120deg, var(--bio-a), var(--bio-b)); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+    min-height: 52px; padding: 0 1.6em; border-radius: 999px; font: 800 .95rem/1 var(--font-body--family, system-ui); letter-spacing: .06em; text-transform: uppercase;
+    color: #08090c; background: var(--_bg); background-size: 200% 100%; border: 0; text-decoration: none; cursor: pointer; overflow: hidden;
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--bio-a) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -3px 0 rgba(0, 0, 0, .25);
+    transition: transform .25s var(--bio-ease), box-shadow .25s var(--bio-ease), background-position .6s var(--bio-ease); }
+  .bio-btn:hover { transform: translateY(-2px) scale(1.02); background-position: 100% 0; box-shadow: 0 16px 40px color-mix(in srgb, var(--bio-b) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .bio-btn:active { transform: translateY(1px) scale(.98); }
+  .bio-btn:focus-visible { outline: 3px solid var(--bio-b); outline-offset: 3px; }
+  .bio-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+    transform: translateX(-120%); animation: bio-glint 4.5s var(--bio-ease) infinite; }
+  .bio-btn--ghost { --_bg: rgba(255, 255, 255, .06); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bio-a) 70%, transparent), 0 8px 24px rgba(0, 0, 0, .35); }
+  .bio-btn svg { width: 1.1em; height: 1.1em; }
+
+  /* ---------- scroll cue ---------- */
+  .bio-scroll-cue { position: absolute; left: 50%; bottom: 18px; width: 26px; height: 42px; margin-left: -13px; border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, .55); }
+  .bio-scroll-cue::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px;
+    background: var(--bio-a); animation: bio-cue 1.8s var(--bio-ease) infinite; }
+
+  /* ---------- category grid: each card is its own little world ---------- */
+  .bio-cats { padding-block: clamp(48px, 8vw, 110px); }
+  .bio-cats__head { width: min(1320px, 100% - 2 * clamp(16px, 4vw, 48px)); margin: 0 auto clamp(22px, 3vw, 40px); display: grid; gap: 10px; }
+  .bio-cats__title { margin: 0; font-family: 'BIO Home', var(--font-heading--family), sans-serif; font-size: clamp(1.9rem, 4.6vw, 3.6rem); line-height: 1;
+    color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, .45), 0 0 30px rgba(41, 231, 255, .25); }
+  .bio-cats__sub { margin: 0; color: rgba(255, 255, 255, .78); max-width: 62ch; }
+  .bio-cats__grid { width: min(1320px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; display: grid; gap: clamp(12px, 1.6vw, 20px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .bio-card { position: relative; isolation: isolate; border-radius: 22px; overflow: hidden; min-height: clamp(230px, 34vw, 340px); display: grid; align-content: end;
+    color: #fff; text-decoration: none; background: var(--bio-c); transform-style: preserve-3d; perspective: 900px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 0 0 1px color-mix(in srgb, var(--bio-a) 30%, transparent);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform .45s var(--bio-ease), box-shadow .45s var(--bio-ease); }
+  .bio-card:hover, .bio-card:focus-visible { box-shadow: 0 26px 60px color-mix(in srgb, var(--bio-a) 30%, rgba(0, 0, 0, .5)), inset 0 0 0 1.5px var(--bio-a); }
+  .bio-card:focus-visible { outline: 3px solid var(--bio-b); outline-offset: 4px; }
+  .bio-card__media { position: absolute; inset: 0; z-index: -2; }
+  .bio-card__media img, .bio-card__media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.2s var(--bio-ease), opacity .6s; }
+  .bio-card__media video { position: absolute; inset: 0; opacity: 0; }
+  .bio-card.is-live .bio-card__media video { opacity: 1; }
+  .bio-card:hover .bio-card__media img, .bio-card:hover .bio-card__media video { transform: scale(1.16); }
+  .bio-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, .82) 100%); }
+  .bio-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .55), transparent 45%); }
+  .bio-card:hover::after { opacity: 1; }
+  .bio-card__body { padding: clamp(16px, 2.2vw, 24px); display: grid; gap: 6px; transform: translateZ(40px); }
+  .bio-card__name { margin: 0; font-family: var(--bio-font); font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.02; color: #fff;
+    text-shadow: 0 2px 0 color-mix(in srgb, var(--bio-a) 50%, #000), 0 6px 18px rgba(0, 0, 0, .7); }
+  .bio-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; color: rgba(255, 255, 255, .85); }
+  .bio-card__go { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bio-a); color: #08090c;
+    transition: transform .35s var(--bio-ease); box-shadow: 0 6px 18px color-mix(in srgb, var(--bio-a) 50%, transparent); }
+  .bio-card:hover .bio-card__go { transform: translateX(4px) rotate(-12deg); }
+  .bio-card__go svg { width: 18px; height: 18px; }
+
+  /* ---------- anthem player ---------- */
+  .bio-anthem { padding-block: clamp(48px, 8vw, 110px); }
+  .bio-anthem__wrap { position: relative; isolation: isolate; width: min(1100px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; border-radius: 28px; overflow: hidden;
+    padding: clamp(22px, 4vw, 48px); display: grid; gap: clamp(16px, 3vw, 30px); grid-template-columns: 1fr; align-items: center;
+    background: linear-gradient(135deg, #0d0b22, #1a0f3a 55%, #071a2a);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .15); }
+  @media (min-width: 900px) { .bio-anthem__wrap { grid-template-columns: auto 1fr; } }
+  .bio-anthem__viz { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .9; }
+  .bio-anthem__disc { --size: clamp(150px, 22vw, 230px); width: var(--size); height: var(--size); border-radius: 50%; position: relative; margin-inline: auto;
+    background: conic-gradient(from 0deg, #ffd24a, #29e7ff, #ff4fd8, #ffd24a); box-shadow: 0 20px 50px rgba(0, 0, 0, .6), 0 0 0 10px rgba(255, 255, 255, .04);
+    animation: bio-spin 9s linear infinite; animation-play-state: paused; }
+  .bio-anthem.is-playing .bio-anthem__disc { animation-play-state: running; }
+  .bio-anthem__disc::before { content: ''; position: absolute; inset: 12%; border-radius: 50%; background: repeating-radial-gradient(circle, #0b0b14 0 3px, #15152a 3px 5px); }
+  .bio-anthem__disc::after { content: ''; position: absolute; inset: 40%; border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, #ffd24a 13% 100%); }
+  .bio-anthem__label { margin: 0 0 6px; font: 700 .78rem/1 var(--font-body--family); letter-spacing: .28em; text-transform: uppercase; color: #29e7ff; }
+  .bio-anthem__title { margin: 0; font-family: 'BIO Home', sans-serif; font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1; color: #fff;
+    text-shadow: 0 3px 0 #7a5b00, 0 0 34px rgba(255, 210, 74, .35); }
+  .bio-anthem__by { margin: 8px 0 18px; color: rgba(255, 255, 255, .8); }
+  .bio-anthem__bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-top: 16px; cursor: pointer; }
+  .bio-anthem__bar span { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, #ffd24a, #29e7ff, #ff4fd8); }
+  .bio-anthem__time { display: flex; justify-content: space-between; font-size: .78rem; color: rgba(255, 255, 255, .65); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- floating dock: motion + sound controls (UWS-07.03) ---------- */
+  .bio-dock { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 8px; }
+  .bio-dock button { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer; color: #fff;
+    background: rgba(12, 14, 24, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .14); transition: transform .25s var(--bio-ease), box-shadow .25s; }
+  .bio-dock button:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, .5), inset 0 0 0 1.5px var(--bio-a); }
+  .bio-dock button:focus-visible { outline: 3px solid var(--bio-b); outline-offset: 3px; }
+  .bio-dock button[aria-pressed='true'] { background: linear-gradient(135deg, var(--bio-a), var(--bio-b)); color: #08090c; }
+  .bio-dock svg { width: 20px; height: 20px; }
+  .bio-dock .bio-eq { display: flex; gap: 2px; align-items: end; height: 16px; }
+  .bio-dock .bio-eq i { width: 3px; height: 30%; background: currentColor; border-radius: 1px; }
+  .bio-sound-on .bio-dock .bio-eq i { animation: bio-eq .9s ease-in-out infinite; }
+  .bio-dock .bio-eq i:nth-child(2) { animation-delay: -.3s; } .bio-dock .bio-eq i:nth-child(3) { animation-delay: -.6s; } .bio-dock .bio-eq i:nth-child(4) { animation-delay: -.15s; }
+
+  /* ---------- reveals, section seams, product card tilt ---------- */
+  .bio-js.bio-on .bio-reveal { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); transition: opacity .8s var(--bio-ease), transform .8s var(--bio-ease), filter .8s var(--bio-ease); }
+  .bio-js.bio-on .bio-reveal.is-in { opacity: 1; transform: none; filter: none; }
+  .bio-js.bio-on h2.bio-reveal.is-in { animation: bio-heading 1s var(--bio-ease) both; }
+  .bio-on main > .shopify-section + .shopify-section { border-top: 0; background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bio-a) 55%, transparent), color-mix(in srgb, var(--bio-b) 55%, transparent), transparent);
+    background-size: 200% 1px; background-repeat: no-repeat; background-position: 0 0; animation: bio-seam 9s linear infinite; }
+  .bio-on product-card { transition: transform .4s var(--bio-ease); }
+  .bio-on product-card.is-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .bio-on product-card .product-card__content { position: relative; }
+  .bio-on product-card .product-card__content::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s; z-index: 3;
+    background: radial-gradient(300px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), transparent 50%); }
+  .bio-on product-card:hover .product-card__content::after { opacity: 1; }
+
+  /* ---------- legal / rich pages ---------- */
+  .bio-on .page-content h2, .bio-on .rte h2 { font-family: 'BIO Home', var(--font-heading--family), sans-serif; letter-spacing: .02em; color: var(--bio-a); }
+
+  @keyframes bio-rise { to { opacity: 1; transform: none; } }
+  @keyframes bio-sheen { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+  @keyframes bio-glint { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  @keyframes bio-cue { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  @keyframes bio-spin { to { transform: rotate(360deg); } }
+  @keyframes bio-eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+  @keyframes bio-heading { from { clip-path: inset(0 100% 0 0); letter-spacing: .12em; } to { clip-path: inset(0 0 0 0); } }
+  @keyframes bio-seam { to { background-position: -200% 0; } }
+
+  /* Motion off (user toggle or OS setting): everything static, all content visible. */
+  .bio-off *, .bio-off *::before, .bio-off *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .bio-off .bio-hero__title .bio-ch, .bio-off .bio-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .bio-off product-card, .bio-off .bio-card { transform: none !important; }
+  .bio-off .bio-hero__media video, .bio-off .bio-card__media video { display: none; }
+  @media (prefers-reduced-motion: reduce) { .bio-cursor-light { display: none; } }
+}
+
+/* Unlayered: theme heading styles are unlayered, so these must be too or they lose. */
+.bio-hero .bio-hero__title { font-family: var(--bio-font); font-weight: 400; }
+.bio-cats .bio-cats__title, .bio-anthem .bio-anthem__title { font-family: 'BIO Home', sans-serif; font-weight: 400; }
+.bio-card .bio-card__name { font-family: var(--bio-font); }

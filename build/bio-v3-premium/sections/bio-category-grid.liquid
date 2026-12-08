@@ -1,0 +1,114 @@
+<section class="bio-cats" aria-labelledby="BioCats-{{ section.id }}">
+  <div class="bio-cats__head">
+    <h2 class="bio-cats__title" id="BioCats-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}
+      <div class="bio-cats__sub">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+  <div class="bio-cats__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        if c == blank
+          continue
+        endif
+        assign key = block.settings.style
+        if key == 'auto'
+          capture key
+            render 'bio-style-key', for_collection: c
+          endcapture
+          assign key = key | strip
+        endif
+        assign title = block.settings.title | default: c.title
+        assign vid = block.settings.video
+        if c.metafields.bio.hero_video != blank
+          assign vid = c.metafields.bio.hero_video.value
+        endif
+        assign src = ''
+        assign src_h = 0
+        if vid != blank
+          for s in vid.sources
+            if s.format == 'mp4' and s.height <= 480 and s.height > src_h
+              assign src = s.url
+              assign src_h = s.height
+            endif
+          endfor
+          if src == blank
+            for s in vid.sources
+              if s.format == 'mp4'
+                assign src = s.url
+                break
+              endif
+            endfor
+          endif
+        endif
+        assign poster_name = 'bio-hero-' | append: key | append: '.jpg'
+      -%}
+      <a class="bio-card" href="{{ c.url }}" data-bio-style="{{ key }}" {{ block.shopify_attributes }}>
+        <span class="bio-card__media" aria-hidden="true">
+          <img src="{{ poster_name | asset_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          {%- if src != blank -%}
+            <video data-src="{{ src }}" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+          {%- endif -%}
+        </span>
+        <span class="bio-card__body">
+          <span class="bio-card__name">{{ title | escape }}</span>
+          <span class="bio-card__meta">
+            <span>{{ c.products_count }} {% if c.products_count == 1 %}find{% else %}finds{% endif %}</span>
+            <span class="bio-card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BIO category worlds",
+  "tag": "div",
+  "class": "bio-cats-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by vibe" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Card title (optional)" },
+        { "type": "video", "id": "video", "label": "Preview video (if the collection has none)" },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Automatic" },
+            { "value": "home", "label": "Bought It Online" },
+            { "value": "apparel", "label": "Apparel" },
+            { "value": "mugs-drinkware", "label": "Mugs & Drinkware" },
+            { "value": "nurses", "label": "Nurses" },
+            { "value": "teachers", "label": "Teachers" },
+            { "value": "funny-dad", "label": "Funny Dad" },
+            { "value": "grandparents", "label": "Grandparents" },
+            { "value": "outdoors", "label": "Outdoors" },
+            { "value": "funny-sarcastic", "label": "Funny & Sarcastic" },
+            { "value": "faith", "label": "Faith" },
+            { "value": "birthday-retirement", "label": "Birthday & Retirement" },
+            { "value": "moms-dog-lovers-more", "label": "Moms & Dog Lovers" },
+            { "value": "best-sellers", "label": "Best Sellers" },
+            { "value": "new-arrivals", "label": "New Arrivals" },
+            { "value": "under-25", "label": "Under $25" },
+            { "value": "merch", "label": "3000 Studios Merch" },
+            { "value": "instrumentals", "label": "Music" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BIO category worlds" }]
+}
+{% endschema %}

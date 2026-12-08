@@ -1,0 +1,18 @@
+{%- doc -%}
+  V3 living-store layer: wallpaper canvas, cursor light, motion + sound dock, engine script.
+  Rendered once, just before </body>, from layout/theme.liquid.
+{%- enddoc -%}
+<canvas class="bio-wallpaper" aria-hidden="true"></canvas>
+<div class="bio-cursor-light" aria-hidden="true"></div>
+<div class="bio-dock" role="group" aria-label="Site motion and sound">
+  <button type="button" data-bio-sound aria-pressed="false" aria-label="Play the Bought It Online anthem" title="Bought It Online Dot Com, by 3000 Studios">
+    <span class="bio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <button type="button" data-bio-motion aria-pressed="false" aria-label="Turn motion effects off or on" title="Motion">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 18c3-4 6-4 9 0s6 4 9 0" opacity=".5"/></svg>
+  </button>
+</div>
+<script>
+  window.BIO_V3 = { song: {{ 'bio-song.mp3' | asset_url | json }} };
+</script>
+<script src="{{ 'bio-v3.js' | asset_url }}" defer></script>
