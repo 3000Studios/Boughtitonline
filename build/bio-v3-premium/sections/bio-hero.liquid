@@ -1,0 +1,192 @@
+{%- liquid
+  assign c = collection
+  assign key = section.settings.style
+  if key == 'auto'
+    capture key
+      render 'bio-style-key'
+    endcapture
+    assign key = key | strip
+  endif
+
+  assign vid = section.settings.video
+  if c != blank and c.metafields.bio.hero_video != blank
+    assign vid = c.metafields.bio.hero_video.value
+  endif
+
+  assign heading = section.settings.heading
+  if heading == blank and c != blank
+    assign heading = c.title
+  endif
+
+  assign kicker = section.settings.kicker
+  if kicker == blank and c != blank
+    assign kicker = c.products_count | append: ' finds in this collection'
+  endif
+
+  assign body = section.settings.text
+  if body == blank and c != blank
+    if c.metafields.bio.tagline != blank
+      assign body = c.metafields.bio.tagline.value | prepend: '<p>' | append: '</p>'
+    elsif c.description != blank
+      assign body = c.description
+    endif
+  endif
+
+  assign poster_url = ''
+  if section.settings.poster != blank
+    assign poster_url = section.settings.poster | image_url: width: 1600
+  else
+    assign poster_name = 'bio-hero-' | append: key | append: '.jpg'
+    assign poster_url = poster_name | asset_url
+  endif
+
+  assign src = ''
+  assign src_h = 0
+  if vid != blank
+    for s in vid.sources
+      if s.format == 'mp4' and s.height <= 720 and s.height > src_h
+        assign src = s.url
+        assign src_h = s.height
+      endif
+    endfor
+    if src == blank
+      for s in vid.sources
+        if s.format == 'mp4'
+          assign src = s.url
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+
+<section
+  class="bio-hero{% if section.settings.height == 'compact' %} bio-hero--compact{% endif %}"
+  data-bio-style="{{ key }}"
+  aria-labelledby="BioHeroTitle-{{ section.id }}"
+>
+  <div class="bio-hero__media" aria-hidden="true">
+    <img
+      src="{{ poster_url }}"
+      alt=""
+      width="1280"
+      height="720"
+      fetchpriority="high"
+      decoding="async"
+    >
+    {%- if src != blank -%}
+      <video
+        data-bio-autoplay
+        data-src="{{ src }}"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="{{ poster_url }}"
+        disablepictureinpicture
+        tabindex="-1"
+      ></video>
+    {%- endif -%}
+  </div>
+
+  <div class="bio-hero__inner">
+    {%- if kicker != blank -%}
+      <p class="bio-hero__kicker">{{ kicker | escape }}</p>
+    {%- endif -%}
+    {%- if template.name == 'index' or template.name == 'collection' -%}
+      <h1 class="bio-hero__title" id="BioHeroTitle-{{ section.id }}" data-bio-split>{{ heading | escape }}</h1>
+    {%- else -%}
+      <h2 class="bio-hero__title" id="BioHeroTitle-{{ section.id }}" data-bio-split>{{ heading | escape }}</h2>
+    {%- endif -%}
+    {%- if body != blank -%}
+      <div class="bio-hero__text">{{ body }}</div>
+    {%- endif -%}
+    <div class="bio-hero__actions">
+      {%- if section.settings.button_label != blank -%}
+        <a class="bio-btn" href="{{ section.settings.button_link | default: '#MainContent' }}">
+          {{ section.settings.button_label | escape }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      {%- elsif c != blank -%}
+        <a class="bio-btn" href="#MainContent" data-bio-next>
+          Shop {{ c.title | escape }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.button_label_2 != blank -%}
+        <a class="bio-btn bio-btn--ghost" href="{{ section.settings.button_link_2 }}">{{ section.settings.button_label_2 | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.show_anthem -%}
+        <button type="button" class="bio-btn bio-btn--ghost" data-bio-anthem-play>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span data-label>Play the anthem</span>
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.scroll_cue -%}
+    <span class="bio-scroll-cue" aria-hidden="true"></span>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "BIO living hero",
+  "tag": "div",
+  "class": "bio-hero-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "On collection pages the heading, text and video come from the collection (bio.hero_video, bio.tagline, bio.style metafields) unless you fill them in here."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Category style",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Automatic" },
+        { "value": "home", "label": "Bought It Online" },
+        { "value": "apparel", "label": "Apparel" },
+        { "value": "mugs-drinkware", "label": "Mugs & Drinkware" },
+        { "value": "nurses", "label": "Nurses" },
+        { "value": "teachers", "label": "Teachers" },
+        { "value": "funny-dad", "label": "Funny Dad" },
+        { "value": "grandparents", "label": "Grandparents" },
+        { "value": "outdoors", "label": "Outdoors" },
+        { "value": "funny-sarcastic", "label": "Funny & Sarcastic" },
+        { "value": "faith", "label": "Faith" },
+        { "value": "birthday-retirement", "label": "Birthday & Retirement" },
+        { "value": "moms-dog-lovers-more", "label": "Moms & Dog Lovers" },
+        { "value": "best-sellers", "label": "Best Sellers" },
+        { "value": "new-arrivals", "label": "New Arrivals" },
+        { "value": "under-25", "label": "Under $25" },
+        { "value": "merch", "label": "3000 Studios Merch" },
+        { "value": "instrumentals", "label": "Music" }
+      ]
+    },
+    { "type": "video", "id": "video", "label": "Hero video" },
+    { "type": "image_picker", "id": "poster", "label": "Poster image (optional)" },
+    { "type": "text", "id": "kicker", "label": "Small line above heading" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label_2", "label": "Second button label" },
+    { "type": "url", "id": "button_link_2", "label": "Second button link" },
+    { "type": "checkbox", "id": "show_anthem", "label": "Show 'Play the anthem' button", "default": false },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "compact", "label": "Compact" }
+      ]
+    },
+    { "type": "checkbox", "id": "scroll_cue", "label": "Show scroll cue", "default": true }
+  ],
+  "presets": [{ "name": "BIO living hero" }]
+}
+{% endschema %}

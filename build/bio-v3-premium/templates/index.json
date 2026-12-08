@@ -1,0 +1,706 @@
+{
+  "sections": {
+    "bio_hero": {
+      "type": "bio-hero",
+      "settings": {
+        "style": "home",
+        "video": "shopify://files/videos/bio-hero-home.mp4",
+        "kicker": "3000 Studios presents",
+        "heading": "Bought It Online",
+        "text": "<p>Funny, heartfelt and seriously giftable finds for nurses, teachers, dads, grandparents, dog lovers and everyone in between.</p>",
+        "button_label": "Shop featured picks",
+        "button_link": "shopify://collections/best-sellers",
+        "button_label_2": "All categories",
+        "button_link_2": "/collections",
+        "show_anthem": true,
+        "height": "full",
+        "scroll_cue": true
+      }
+    },
+    "bio_cats": {
+      "type": "bio-category-grid",
+      "blocks": {
+        "cat_00": {
+          "type": "category",
+          "settings": {
+            "collection": "best-sellers",
+            "title": "Featured Picks",
+            "style": "auto"
+          }
+        },
+        "cat_01": {
+          "type": "category",
+          "settings": {
+            "collection": "new-arrivals",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_02": {
+          "type": "category",
+          "settings": {
+            "collection": "under-25",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_03": {
+          "type": "category",
+          "settings": {
+            "collection": "funny-dad",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_04": {
+          "type": "category",
+          "settings": {
+            "collection": "moms-dog-lovers-more",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_05": {
+          "type": "category",
+          "settings": {
+            "collection": "grandparents",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_06": {
+          "type": "category",
+          "settings": {
+            "collection": "nurses",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_07": {
+          "type": "category",
+          "settings": {
+            "collection": "teachers",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_08": {
+          "type": "category",
+          "settings": {
+            "collection": "outdoors",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_09": {
+          "type": "category",
+          "settings": {
+            "collection": "funny-sarcastic",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_10": {
+          "type": "category",
+          "settings": {
+            "collection": "faith",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_11": {
+          "type": "category",
+          "settings": {
+            "collection": "birthday-retirement",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_12": {
+          "type": "category",
+          "settings": {
+            "collection": "mugs-drinkware",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_13": {
+          "type": "category",
+          "settings": {
+            "collection": "apparel",
+            "title": "",
+            "style": "auto"
+          }
+        },
+        "cat_14": {
+          "type": "category",
+          "settings": {
+            "collection": "merch",
+            "title": "",
+            "style": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "cat_00",
+        "cat_01",
+        "cat_02",
+        "cat_03",
+        "cat_04",
+        "cat_05",
+        "cat_06",
+        "cat_07",
+        "cat_08",
+        "cat_09",
+        "cat_10",
+        "cat_11",
+        "cat_12",
+        "cat_13",
+        "cat_14"
+      ],
+      "settings": {
+        "heading": "Shop by vibe",
+        "text": "<p>Every category has its own world. Hover or tap a card to step inside.</p>"
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Featured picks</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#f2f2f2",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "button-unstyled",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "best-sellers",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "#191919",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "bio_anthem": {
+      "type": "bio-anthem",
+      "settings": {
+        "label": "The official anthem",
+        "title": "Bought It Online Dot Com",
+        "artist": "By 3000 Studios",
+        "text": "<p>Turn it up while you shop. Tap play and it keeps going as you browse. Use the sound button in the corner any time.</p>"
+      }
+    },
+    "studio_merch": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<p>Small gifts. Big personality.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#f2f2f2",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "button-unstyled",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "mugs-drinkware",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "#191919",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "studio_assurance": {
+      "type": "custom-liquid",
+      "name": "Shop with confidence",
+      "settings": {
+        "custom_liquid": "<style>.studio-assurance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}.studio-assurance li{min-width:0;border:1px solid #574c2b;border-radius:12px;padding:16px;background:#101010}.studio-assurance a,.studio-assurance span{display:flex;align-items:center;min-height:44px;color:#f4df9a;font-size:clamp(.875rem,2vw,1rem);line-height:1.4;text-decoration:none}.studio-assurance a:focus-visible{outline:2px solid #ffdd00;outline-offset:4px}.studio-assurance small{display:block;color:#ddd;font-size:.8125rem;line-height:1.5}@media(min-width:1000px){.studio-assurance{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:374px){.studio-assurance{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){video.hero__media[autoplay]{display:none}}\n</style><ul class=\"studio-assurance\" aria-label=\"Shopping with 3000 Studios\"><li><span>Secure Checkout</span><small>Payments handled through Shopify.</small></li><li><a href=\"/policies/refund-policy\">Easy 30-Day Returns</a><small>Physical items; digital exceptions apply.</small></li><li><a href=\"/policies/shipping-policy\">US Shipping Options</a><small>See item-specific processing and delivery.</small></li><li><span>Instant Digital Delivery</span><small>Download access after successful payment.</small></li></ul>",
+        "background_color": "#101010",
+        "section_width": "page-width",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "section_RqkJNi": {
+      "type": "section",
+      "blocks": {
+        "text_qTDNMh": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>MORE THAN MUSIC</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#f2f2f2",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_QeyPk8": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>3000 Studios is where hip-hop meets self-expression. Built around sound, vision, and individuality, our merch brings the studio mindset into everyday life. Wear the energy. Make it yours.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#d0d0d0",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_WMxEkW": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Explore the merch",
+            "link": "shopify://collections/merch",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_qTDNMh",
+        "text_QeyPk8",
+        "button_WMxEkW"
+      ],
+      "disabled": true,
+      "name": "t:names.rich_text_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "small",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#151515",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    }
+  },
+  "order": [
+    "bio_hero",
+    "bio_cats",
+    "product_list_fa6P9H",
+    "bio_anthem",
+    "studio_merch",
+    "studio_assurance",
+    "section_RqkJNi"
+  ]
+}

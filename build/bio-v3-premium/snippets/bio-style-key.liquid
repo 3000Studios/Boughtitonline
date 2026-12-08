@@ -1,0 +1,47 @@
+{%- doc -%}
+  Outputs the Bought It Online style key for the current page (no whitespace).
+  Order: collection metafield bio.style, collection handle, the product's most specific collection, then 'home'.
+  @param {object} [for_collection] - Resolve for this collection instead of the page's.
+{%- enddoc -%}
+{%- liquid
+  assign keys = 'home,apparel,mugs-drinkware,nurses,teachers,funny-dad,grandparents,outdoors,funny-sarcastic,faith,birthday-retirement,moms-dog-lovers-more,best-sellers,new-arrivals,under-25,merch,instrumentals' | split: ','
+  assign niche = 'nurses,teachers,funny-dad,grandparents,outdoors,funny-sarcastic,faith,birthday-retirement,moms-dog-lovers-more,merch,instrumentals,beat-packs,sample-packs,services,mugs-drinkware,apparel' | split: ','
+  assign k = ''
+  assign c = for_collection | default: collection
+
+  if c == blank and product != blank
+    for h in niche
+      for pc in product.collections
+        if pc.handle == h
+          assign c = pc
+          break
+        endif
+      endfor
+      if c != blank
+        break
+      endif
+    endfor
+  endif
+
+  if c != blank
+    if c.metafields.bio.style != blank
+      assign k = c.metafields.bio.style.value
+    else
+      case c.handle
+        when 'beat-packs', 'sample-packs', 'services'
+          assign k = 'instrumentals'
+        when 'frontpage', 'all'
+          assign k = 'home'
+        else
+          if keys contains c.handle
+            assign k = c.handle
+          endif
+      endcase
+    endif
+  endif
+
+  unless keys contains k
+    assign k = 'home'
+  endunless
+  echo k
+-%}

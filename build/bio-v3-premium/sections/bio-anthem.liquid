@@ -1,0 +1,39 @@
+<section class="bio-anthem" aria-labelledby="BioAnthem-{{ section.id }}">
+  <div class="bio-anthem__wrap">
+    <canvas class="bio-anthem__viz" aria-hidden="true"></canvas>
+    <div class="bio-anthem__disc" aria-hidden="true"></div>
+    <div>
+      {%- if section.settings.label != blank -%}
+        <p class="bio-anthem__label">{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <h2 class="bio-anthem__title" id="BioAnthem-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+      <p class="bio-anthem__by">{{ section.settings.artist | escape }}</p>
+      {%- if section.settings.text != blank -%}
+        <div class="bio-hero__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="bio-hero__actions">
+        <button type="button" class="bio-btn" data-bio-anthem-play>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span data-label>Play the anthem</span>
+        </button>
+      </div>
+      <div class="bio-anthem__bar" role="presentation"><span></span></div>
+      <div class="bio-anthem__time"><span data-bio-cur>0:00</span><span data-bio-dur>3:03</span></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BIO anthem player",
+  "tag": "div",
+  "class": "bio-anthem-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "The official anthem" },
+    { "type": "text", "id": "title", "label": "Song title", "default": "Bought It Online Dot Com" },
+    { "type": "text", "id": "artist", "label": "Artist line", "default": "By 3000 Studios" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [{ "name": "BIO anthem player" }]
+}
+{% endschema %}
